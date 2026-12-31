@@ -72,7 +72,10 @@ classes = dataset.classes
 print("Classes:", classes)
 print("Mapping:", dataset.class_to_idx)
 
-prediction = classes[predicted.item()]
+threshold = 0.45
+
+prediction = (probabilities >= threshold).astype(int)
+# prediction = classes[predicted.item()]
 
 print("Prediction:", prediction.upper())
 print(
