@@ -8,16 +8,6 @@ VeriFace AI is a deep learning-based application that analyzes digital images an
 
 The project explores the application of deep learning in digital media verification and aims to make deepfake detection more accessible through a user-facing interface.
 
-Application Preview
-
-<!-- Replace the placeholder below with your frontend screenshot -->
-
-<p align="center">   <img src="assets/veriface-frontend.png" alt="VeriFace AI Frontend Preview" width="850"/> </p>
-
-<p align="center">   <em>VeriFace AI — Frontend Application Preview</em> </p>
-
-To add your screenshot: Create an assets folder in your repository, upload your frontend screenshot, and name it veriface-frontend.png. The image will automatically appear here on GitHub.
-
 Key Features
 
 Image Deepfake Detection: Analyzes uploaded images and predicts whether they are real or manipulated.
