@@ -1,10 +1,10 @@
-VeriFace AI — Deepfake Detection System
+RealSight AI: Deepfake Detection System
 
 An AI-powered deepfake detection system designed to identify potentially manipulated images and videos using deep learning and computer vision techniques.
 
 Overview
 
-VeriFace AI is a deep learning-based application that analyzes digital images and videos to classify them as Real or Fake. The system uses computer vision techniques and trained neural network models to extract visual features and identify potential signs of facial manipulation.
+RealSight is a deep learning-based application that analyzes digital images and videos to classify them as Real or Fake. The system uses computer vision techniques and trained neural network models to extract visual features and identify potential signs of facial manipulation.
 
 The project explores the application of deep learning in digital media verification and aims to make deepfake detection more accessible through a user-facing interface.
 
@@ -65,109 +65,62 @@ Result Display: The application displays the classification result and associate
 
 Model Performance
 
-The model was evaluated using a test dataset containing 160 samples.
+Evaluated on a test set of 160 samples:
 
-Evaluation Metric
+Accuracy	Precision	Recall	F1-Score
+91.88%	100.00%	83.75%	91.16%
 
-Result
+Treating Fake as the positive class, no real sample in this test set was flagged as fake, but 16.25% of fake samples were missed.
 
-Accuracy
+Results apply to this test set only. Performance may differ on other datasets and on unseen manipulation techniques.
 
-91.88%
-
-Precision
-
-100.00%
-
-Recall
-
-83.75%
-
-F1-Score
-
-91.16%
-
-
-These results represent the reported evaluation on the current test set. Performance may vary across datasets and unseen manipulation techniques.
-
-Installation and Setup
-
+Getting Started
 1. Clone the repository
-
-git clone https://github.com/Ritika-dev67/VerifaceAI.git
-cd VerifaceAI
-
-2. Create a virtual environment
-
+bash
+git clone https://github.com/Ritika-dev67/RealSight.git
+cd RealSight
+2. Create and activate a virtual environment
+bash
 python -m venv venv
-
-3. Activate the environment
-
-Windows:
-
+bash
+# Windows
 venv\Scripts\activate
 
-Linux / macOS:
-
+# Linux / macOS
 source venv/bin/activate
-
-4. Install dependencies
-
+3. Install dependencies
+bash
 pip install -r requirements.txt
+4. Configure
+Set the dataset directory expected by training/train.py.
+Place the trained model checkpoints in models/.
+Check that the model paths match your application configuration.
+5. Run
 
-5. Configure the project
-
-Configure the dataset directory according to the training script.
-
-Ensure the required trained model checkpoints are available.
-
-Verify the model paths and application configuration before running inference.
-
-6. Run the application
-
-Use the appropriate prediction or application entry-point script available in the repository.
+Run the prediction or application entry-point script included in the repository.
 
 Project Structure
-
-VeriFaceAI/
-│
+text
+RealSight/
 ├── assets/
-│   └── veriface-frontend.png
-│
+│   └── RealSight-frontend.png
 ├── training/
 │   └── train.py
-│
-├── models/
-│   └── [trained model checkpoints]
-│
+├── models/              # trained model checkpoints
 ├── requirements.txt
-├── README.md
-└── [application and inference files]
-
-Note: Update this structure to match the actual repository folders and filenames.
+└── README.md
 
 Limitations
 
-Detection performance depends on the quality and diversity of the training dataset.
+Performance depends on the quality and diversity of the training data.
+Compression, low resolution, lighting and motion blur can affect predictions.
+The model may not generalize to manipulation techniques absent from training.
+A Real/Fake prediction is a model's assessment, not proof of authenticity.
 
-Compression, low resolution, lighting conditions, and motion blur may affect predictions.
-
-The model may not generalize equally well to manipulation techniques absent from the training data.
-
-A Real/Fake prediction is a model-based assessment, not definitive proof of authenticity.
-
-Generalization to unseen datasets requires further evaluation.
-
-Future Improvements
-
-Improve generalization across different deepfake generation techniques.
-
-Experiment with advanced CNN architectures and temporal feature extraction.
-
-Improve video-level prediction reliability through frame-level analysis and aggregation.
-
-Optimize inference speed and computational efficiency.
-
-Expand evaluation using diverse benchmark datasets.
-
-Enhance the frontend experience and provide more detailed prediction insights.
+Roadmap
+[ ] Improve generalization across deepfake generation techniques
+[ ] Experiment with advanced CNNs and temporal feature extraction
+[ ] Improve video-level reliability through better frame aggregation
+[ ] Optimize inference speed and efficiency
+[ ] Evaluate on diverse benchmark datasets
+[ ] Add more detailed prediction insights to the fronten
